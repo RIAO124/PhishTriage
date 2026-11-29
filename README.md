@@ -87,3 +87,4 @@ python -m unittest discover -s tests
 
 ## Disclaimer
 This tool is intended strictly for educational purposes, defensive security operations, and authorized phishing triage. Always handle real phishing samples inside an isolated environment.
+Built with the assistance of AI developer tools for boilerplate scaffolding and UI prototyping; all threat-detection logic, API integration, and security testing were designed and verified by the author.

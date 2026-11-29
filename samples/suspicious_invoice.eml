@@ -1,0 +1,24 @@
+Return-Path: <bounce@promo-mailer-xyz.test>
+Received: from mail.promo-mailer-xyz.test (185.220.101.45) by mx.company-local.test with ESMTP id 9912AB; Sun, 29 Nov 2026 14:10:00 +0000
+Authentication-Results: mx.company-local.test; spf=fail smtp.mailfrom=promo-mailer-xyz.test; dkim=none; dmarc=fail
+From: "Billing Department" <billing@trusted-vendor-example.test>
+Reply-To: "Urgent Collections" <collections@evil-lookalike-domain.test>
+Subject: OVERDUE INVOICE #88412 - Immediate Action Required
+Date: Sun, 29 Nov 2026 14:09:45 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="BOUNDARY_TEST_001"
+
+--BOUNDARY_TEST_001
+Content-Type: text/plain; charset="utf-8"
+
+Dear Customer,
+Your invoice is overdue. Please verify your payment details immediately at:
+[http://login-verify-billing-example.test/auth/session?id=88412](http://login-verify-billing-example.test/auth/session?id=88412)
+
+--BOUNDARY_TEST_001
+Content-Type: application/octet-stream; name="Invoice_88412_Details.vbs"
+Content-Disposition: attachment; filename="Invoice_88412_Details.vbs"
+Content-Transfer-Encoding: base64
+
+V1NjcmlwdC5FY2hvICJTaW11bGF0ZWQgYmVuaWduIHRlc3QgcGF5bG9hZCI=
+--BOUNDARY_TEST_001--

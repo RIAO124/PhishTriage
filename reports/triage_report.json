@@ -1,0 +1,76 @@
+{
+  "source_file": "samples\\suspicious_invoice.eml",
+  "assessment": {
+    "risk_score": 90,
+    "verdict": "HIGH / MALICIOUS",
+    "findings": [
+      "Reply-To domain mismatch (billing@trusted-vendor-example.test vs collections@evil-lookalike-domain.test)",
+      "Email authentication failed: SPF=fail",
+      "Email authentication failed: DMARC=fail",
+      "High-risk attachment extension detected: Invoice_88412_Details.vbs"
+    ],
+    "mitre_attack": [
+      "T1566.001 - Phishing: Spearphishing Attachment",
+      "T1566.002 - Phishing: Spearphishing Link / Spoofed Sender"
+    ]
+  },
+  "parsed": {
+    "headers": {
+      "subject": "OVERDUE INVOICE #88412 - Immediate Action Required",
+      "date": "Sun, 29 Nov 2026 14:09:45 +0000",
+      "from_display": "Billing Department",
+      "from_address": "billing@trusted-vendor-example.test",
+      "reply_to_address": "collections@evil-lookalike-domain.test",
+      "return_path": "bounce@promo-mailer-xyz.test",
+      "reply_to_mismatch": true,
+      "authentication": {
+        "spf": "fail",
+        "dkim": "none",
+        "dmarc": "fail"
+      }
+    },
+    "network_iocs": {
+      "originating_ips": [
+        "185.220.101.45"
+      ],
+      "urls": [
+        "http://login-verify-billing-example.test/auth/session?id=88412"
+      ]
+    },
+    "attachments": [
+      {
+        "filename": "Invoice_88412_Details.vbs",
+        "content_type": "application/octet-stream",
+        "size_bytes": 44,
+        "sha256": "4fdfa602c922a048c5c0257e4437f46b203e43a18d6e1ccdbf9b151ef5cbd240"
+      }
+    ]
+  },
+  "threat_intel": {
+    "ips": [
+      {
+        "ip": "185.220.101.45",
+        "intel": {
+          "status": "offline"
+        }
+      }
+    ],
+    "urls": [
+      {
+        "url": "http://login-verify-billing-example.test/auth/session?id=88412",
+        "intel": {
+          "status": "offline"
+        }
+      }
+    ],
+    "hashes": [
+      {
+        "filename": "Invoice_88412_Details.vbs",
+        "sha256": "4fdfa602c922a048c5c0257e4437f46b203e43a18d6e1ccdbf9b151ef5cbd240",
+        "intel": {
+          "status": "offline"
+        }
+      }
+    ]
+  }
+}
